@@ -1,10 +1,9 @@
 "use server";
 
-import { createHmac } from "node:crypto";
-import { headers } from "next/headers";
 import { z } from "zod";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isSeoSpam } from "@/lib/lead-spam";
+import { withinRateLimits } from "@/lib/rate-limit";
 import { site } from "@/lib/site";
 
 const LeadSchema = z.object({
@@ -29,24 +28,6 @@ export type LeadState = {
   message?: string;
   fieldErrors?: Partial<Record<keyof z.infer<typeof LeadSchema>, string>>;
 };
-
-function rateLimitDigest(value: string): string {
-  // The service key is already required for this action and is a safe fallback
-  // for local setup. Production may use a dedicated secret for easier rotation.
-  const secret =
-    process.env.CONTACT_RATE_LIMIT_SECRET?.trim() ||
-    process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!secret) throw new Error("Contact rate-limit secret is not configured.");
-
-  return createHmac("sha256", secret).update(value).digest("hex");
-}
-
-async function clientAddress(): Promise<string | null> {
-  const requestHeaders = await headers();
-  const forwarded = requestHeaders.get("x-forwarded-for")?.split(",")[0];
-  const value = forwarded?.trim() || requestHeaders.get("x-real-ip")?.trim();
-  return value ? value.slice(0, 128) : null;
-}
 
 async function recordLead(
   formData: FormData,
@@ -90,41 +71,13 @@ async function recordLead(
     // which is what keeps the table unreadable and unspammable from the client.
     const supabase = createAdminClient();
 
-    // Apply both a per-address and per-email fixed window. The database stores
-    // keyed digests only, never the raw address or email value.
-    const address = await clientAddress();
-    const checks = [
-      supabase
-        .rpc("consume_rate_limit", {
-          p_scope: "contact:email",
-          p_key_hash: rateLimitDigest(parsed.data.email.toLowerCase()),
-          p_limit: 3,
-          p_window_seconds: 3600,
-        })
-        .single(),
-    ];
-    if (address) {
-      checks.push(
-        supabase
-          .rpc("consume_rate_limit", {
-            p_scope: "contact:ip",
-            p_key_hash: rateLimitDigest(address),
-            p_limit: 10,
-            p_window_seconds: 3600,
-          })
-          .single(),
-      );
-    }
-
-    const limits = await Promise.all(checks);
-    const rateError = limits.find((result) => result.error)?.error;
-    if (rateError) throw rateError;
-    if (
-      limits.some(
-        (result) =>
-          (result.data as { allowed?: boolean } | null)?.allowed !== true,
-      )
-    ) {
+    // Apply both a per-address and per-email fixed window.
+    const allowed = await withinRateLimits(supabase, "contact", parsed.data.email, {
+      email: 3,
+      address: 10,
+      windowSeconds: 3600,
+    });
+    if (!allowed) {
       return {
         status: "error",
         message: `That form has been sent too often. Wait an hour or email ${site.email}.`,

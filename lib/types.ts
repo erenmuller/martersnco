@@ -145,6 +145,19 @@ export interface Lead {
   created_at: string;
 }
 
+export interface Booking {
+  id: string;
+  starts_at: string;
+  duration_minutes: number;
+  name: string;
+  email: string;
+  company: string | null;
+  notes: string | null;
+  timezone: string | null;
+  status: "confirmed" | "cancelled";
+  created_at: string;
+}
+
 export interface NewsletterEdition {
   id: string;
   title: string;

@@ -70,6 +70,11 @@ export const ADMIN_SECTIONS: AdminSection[] = [
         description: "Contact-form enquiries waiting to be handled.",
       },
       {
+        href: "/admin/bookings",
+        label: "Bookings",
+        description: "Intro calls booked from the website, upcoming first.",
+      },
+      {
         href: "/admin/newsletter",
         label: "Newsletter",
         description: "Each edition and the Google Doc it is written in.",

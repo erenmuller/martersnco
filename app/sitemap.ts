@@ -17,6 +17,7 @@ const pages = [
   { path: "/approach", lastModified: "2026-09-19", changeFrequency: "monthly", priority: 0.8 },
   { path: "/about", lastModified: "2026-09-19", changeFrequency: "yearly", priority: 0.7 },
   { path: "/contact", lastModified: "2026-09-19", changeFrequency: "yearly", priority: 0.8 },
+  { path: "/booking", lastModified: "2026-09-28", changeFrequency: "yearly", priority: 0.7 },
 ] as const satisfies readonly {
   path: string;
   lastModified: string;

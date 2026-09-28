@@ -18,7 +18,8 @@ import "server-only";
  */
 
 export interface EmailMessage {
-  to: string;
+  /** One address, or several that all appear on the same message. */
+  to: string | string[];
   subject: string;
   html: string;
   /** Always send a text part. Some clients show it, and spam filters read it. */
@@ -54,7 +55,7 @@ class ConsoleProvider implements EmailProvider {
       [
         "",
         "──────────────────────────────────────────────────────────────",
-        `[email:console] would send to ${message.to}`,
+        `[email:console] would send to ${[message.to].flat().join(", ")}`,
         `  subject: ${message.subject}`,
         ...(links.length ? ["  links:", ...links.map((l) => `    ${l}`)] : []),
         "──────────────────────────────────────────────────────────────",
@@ -90,7 +91,7 @@ class ResendProvider implements EmailProvider {
         },
         body: JSON.stringify({
           from,
-          to: [message.to],
+          to: [message.to].flat(),
           subject: message.subject,
           html: message.html,
           text: message.text,
