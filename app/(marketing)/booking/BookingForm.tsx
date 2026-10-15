@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useId, useMemo, useRef, useState } from "react";
 import Arrow from "@/components/Arrow";
 import { BOOKING, formatSlot, type SlotDay } from "@/lib/booking";
@@ -336,7 +337,8 @@ export default function BookingForm({ days: initialDays }: { days: SlotDay[] }) 
           </button>
         </div>
         <p className="conversation-hint privacy-note">
-          Your details are only used to arrange this call. No mailing lists.
+          We use your details to reply to you. See our{" "}
+          <Link href="/privacy">Privacy Notice</Link>.
         </p>
       </fieldset>
       <div className="conversation-form-footer">

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Wordmark from "./Wordmark";
-import { site } from "@/lib/site";
+import CookieSettingsButton from "./CookieSettingsButton";
+import { legalLinks, site } from "@/lib/site";
 
 const columns = [
   {
@@ -31,7 +32,7 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-rule bg-shade">
       <div className="page py-14">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Wordmark href={null} />
             <p className="mt-4 max-w-[30ch] text-[0.9375rem] leading-relaxed text-ink-70">
@@ -42,7 +43,7 @@ export default function SiteFooter() {
             <address className="mt-6 text-[0.8125rem] not-italic leading-relaxed text-ink-45">
               {site.address.line1}
               <br />
-              {site.address.locality}, {site.address.countryName}
+              DIFC, {site.address.locality}, {site.address.countryName}
               <br />
               <a
                 href={`mailto:${site.email}`}
@@ -70,6 +71,25 @@ export default function SiteFooter() {
               </ul>
             </nav>
           ))}
+
+          <nav aria-label="Legal">
+            <span className="eyebrow mb-4">Legal</span>
+            <ul className="m-0 list-none space-y-2.5 p-0">
+              {legalLinks.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="text-[0.9375rem] text-ink-70 transition-colors hover:text-pine"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <CookieSettingsButton className="cursor-pointer text-[0.9375rem] text-ink-70 transition-colors hover:text-pine" />
+              </li>
+            </ul>
+          </nav>
         </div>
 
         {/* Licence block — the concrete credibility a new firm can show. */}
@@ -102,17 +122,16 @@ export default function SiteFooter() {
                   Licensed in the DIFC
                 </span>
                 <p className="max-w-[44ch] text-[0.8125rem] leading-relaxed text-ink-70">
-                  {site.legalName} is registered with the{" "}
-                  {site.difc.registry}. Commercial licence{" "}
-                  <span className="text-ink">{site.difc.licenceDisplay}</span>,
-                  Dubai International Financial Centre.
+                  Registered in the DIFC, licence{" "}
+                  <span className="text-ink">{site.difc.licenceDisplay}</span>.
+                  {" "}{site.legalName}, {site.address.line1}, DIFC, Dubai, UAE.
                 </p>
               </div>
             </div>
 
             <p className="text-[0.75rem] leading-relaxed text-ink-45 sm:text-right">
               Established {site.founded}
-              <br />© {new Date().getFullYear()} {site.legalName}
+              <br />© {new Date().getFullYear()} {site.legalName} All rights reserved.
             </p>
           </div>
         </div>

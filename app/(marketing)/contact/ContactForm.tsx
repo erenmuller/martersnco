@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState } from "react";
+import Link from "next/link";
 import { site } from "@/lib/site";
 import Arrow from "@/components/Arrow";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
@@ -294,8 +295,8 @@ export default function ContactForm({
           </button>
         </div>
         <p className="conversation-hint privacy-note">
-          Your details are only used to respond to your enquiry. No mailing
-          lists.
+          We use your details to reply to you. See our{" "}
+          <Link href="/privacy">Privacy Notice</Link>.
         </p>
         <div className={whatsappStyles.formOption}>
           <button

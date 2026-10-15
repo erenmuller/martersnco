@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { submitDiscoveryLead, type LeadState } from "@/app/(marketing)/contact/actions";
 import Arrow from "./Arrow";
@@ -140,7 +141,7 @@ export default function DiscoveryAuditFlow({ open, onClose }: { open: boolean; o
                         {state.fieldErrors?.[key] && <p className={styles.error} id={`${id}-${key}-error`}>{state.fieldErrors[key]}</p>}
                       </div>
                     ))}
-                    <p className={styles.hint}>Your details are only used to respond to this enquiry. No mailing lists.</p>
+                    <p className={styles.hint}>We use your details to reply to you. See our <Link href="/privacy">Privacy Notice</Link>.</p>
                   </div>
                 )}
                 {error && <p className={styles.error} id={`${id}-error`} role="alert">{error}</p>}

@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
+import CookieBanner from "@/components/CookieBanner";
 import WhatsAppBubble from "@/components/WhatsAppBubble";
 import DiscoveryAuditBanner from "@/components/DiscoveryAuditBanner";
 import bannerStyles from "@/components/discovery-audit-banner.module.css";
@@ -85,6 +86,7 @@ export default function MarketingLayout({
       <SiteFooter />
       <DiscoveryAuditBanner />
       <WhatsAppBubble />
+      <CookieBanner />
     </div>
   );
 }

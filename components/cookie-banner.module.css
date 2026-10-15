@@ -1,0 +1,69 @@
+.banner {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 80;
+  border-top: 1px solid var(--color-rule-strong);
+  background: var(--color-paper);
+  box-shadow: 0 -8px 30px rgb(20 36 60 / 0.1);
+}
+.inner {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.text {
+  flex: 1 1 24rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-ink-70);
+}
+.text a {
+  color: var(--color-pine);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.panel {
+  flex: 1 1 100%;
+  display: grid;
+  gap: 0.75rem;
+}
+.row {
+  display: flex;
+  gap: 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--color-ink-70);
+}
+.row strong {
+  display: block;
+  color: var(--color-ink);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+/* All three buttons share one style so no choice is visually favoured. */
+.actions button {
+  border: 1px solid var(--color-pine);
+  background: transparent;
+  color: var(--color-pine);
+  padding: 0.6rem 1rem;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button:hover {
+  background: var(--color-pine);
+  color: var(--color-bone);
+}
+.actions button:focus-visible {
+  outline: 2px solid var(--color-pine);
+  outline-offset: 2px;
+}

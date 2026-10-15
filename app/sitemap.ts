@@ -18,6 +18,11 @@ const pages = [
   { path: "/about", lastModified: "2026-09-19", changeFrequency: "yearly", priority: 0.7 },
   { path: "/contact", lastModified: "2026-09-19", changeFrequency: "yearly", priority: 0.8 },
   { path: "/booking", lastModified: "2026-09-28", changeFrequency: "yearly", priority: 0.7 },
+  { path: "/privacy", lastModified: "2026-09-14", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/cookies", lastModified: "2026-09-14", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/terms", lastModified: "2026-09-14", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/trust", lastModified: "2026-09-14", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/data-rights", lastModified: "2026-09-14", changeFrequency: "yearly", priority: 0.3 },
 ] as const satisfies readonly {
   path: string;
   lastModified: string;

@@ -4,7 +4,7 @@ const contactPhoneDisplay =
   process.env.NEXT_PUBLIC_PHONE_DISPLAY?.trim() || null;
 const contactPhoneE164 = process.env.NEXT_PUBLIC_PHONE_E164?.trim() || null;
 const difcLicenceNumber =
-  process.env.NEXT_PUBLIC_DIFC_LICENCE?.trim() || null;
+  process.env.NEXT_PUBLIC_DIFC_LICENCE?.trim() || "CL14351";
 const legalName =
   process.env.NEXT_PUBLIC_LEGAL_NAME?.trim() ||
   "Marters & Co. Applied Intelligence Ltd.";
@@ -32,7 +32,8 @@ export const site = {
   whatsappDisplay: "+971 58 810 0447",
   founded: "2026",
   address: {
-    line1: "Dubai International Financial Centre",
+    line1: "Innovation One, Zaa'beel Second",
+    line2: "Dubai International Financial Centre",
     locality: "Dubai",
     country: "AE",
     countryName: "United Arab Emirates",
@@ -40,10 +41,19 @@ export const site = {
   difc: {
     /** Set to the number printed on the firm's DIFC commercial licence. */
     licenceNumber: difcLicenceNumber,
-    licenceDisplay: difcLicenceNumber ?? "Available on request",
+    licenceDisplay: difcLicenceNumber,
     registry: "DIFC Registrar of Companies",
   },
 } as const;
+
+/** Legal and trust pages, linked from the footer and from each other. */
+export const legalLinks = [
+  { href: "/privacy", label: "Privacy Notice" },
+  { href: "/cookies", label: "Cookie Notice" },
+  { href: "/terms", label: "Terms of Use" },
+  { href: "/trust", label: "Trust & Security" },
+  { href: "/data-rights", label: "Your Data Rights" },
+] as const;
 
 export const nav = [
   { href: "/services", label: "Services" },
