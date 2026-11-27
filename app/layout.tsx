@@ -1,33 +1,42 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Cormorant_Garamond,
-  Public_Sans,
-  IBM_Plex_Mono,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/site";
 import "./globals.css";
 
+/*
+ * The fonts are kept in the repository (app/fonts, the Latin files Google
+ * Fonts serves, all under the SIL Open Font License) rather than fetched from
+ * Google at build time: on 27 November 2026 Google answered Vercel's build
+ * with font addresses next/font/google could not read, and every build
+ * failed. Visitors get the same files from our own domain as before.
+ */
+
 // Wordmark and monograms only — never a heading, never a sentence.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
+const cormorant = localFont({
+  src: "./fonts/cormorant-garamond-latin-400-500.woff2",
+  weight: "400 500",
   display: "swap",
-  weight: ["400", "500"],
   variable: "--font-cormorant",
+  adjustFontFallback: "Times New Roman",
 });
 
 // Headings and body. Chosen for legibility for non-native English readers.
-const publicSans = Public_Sans({
-  subsets: ["latin"],
+const publicSans = localFont({
+  src: "./fonts/public-sans-latin-100-900.woff2",
+  weight: "100 900",
   display: "swap",
   variable: "--font-public-sans",
 });
 
 // Eyebrows, step numbers, footers, the licence line. Never body copy.
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
+const plexMono = localFont({
+  src: [
+    { path: "./fonts/ibm-plex-mono-latin-400.woff2", weight: "400" },
+    { path: "./fonts/ibm-plex-mono-latin-500.woff2", weight: "500" },
+  ],
   display: "swap",
-  weight: ["400", "500"],
   variable: "--font-plex-mono",
+  adjustFontFallback: false,
 });
 
 export const viewport: Viewport = {
