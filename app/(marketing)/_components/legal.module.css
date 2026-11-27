@@ -166,3 +166,67 @@
   height: 0;
   overflow: hidden;
 }
+.choices {
+  display: grid;
+  gap: 0.55rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.choices legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.ref {
+  margin-left: 0.35rem;
+  font: 0.6875rem var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--color-ink-45);
+}
+.docs {
+  margin-top: 1.25rem;
+  border: 1px solid var(--color-rule);
+  background: var(--color-paper);
+}
+.docs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding: 0.9rem 1.1rem;
+}
+.docs > div + div {
+  border-top: 1px solid var(--color-rule);
+}
+.docs strong {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.body .docs p {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+}
+.docs em {
+  font-style: normal;
+  font-size: 0.75rem;
+  color: var(--color-ink-45);
+  white-space: nowrap;
+}
+@media (max-width: 40rem) {
+  .docs > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.body .error {
+  color: var(--color-burgundy);
+}
+.form input[aria-invalid="true"],
+.form select[aria-invalid="true"],
+.form textarea[aria-invalid="true"] {
+  border-color: var(--color-burgundy);
+}

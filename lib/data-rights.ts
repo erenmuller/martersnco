@@ -1,4 +1,4 @@
-/** The rights listed in the Privacy Notice, shared by the form and its action. */
+/** The rights listed in the Privacy Policy, shared by the form and its action. */
 export const DATA_RIGHTS = [
   "Access my personal data",
   "Correct my personal data",

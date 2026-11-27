@@ -296,7 +296,7 @@ export default function ContactForm({
         </div>
         <p className="conversation-hint privacy-note">
           We use your details to reply to you. See our{" "}
-          <Link href="/privacy">Privacy Notice</Link>.
+          <Link href="/privacy">Privacy Policy</Link>.
         </p>
         <div className={whatsappStyles.formOption}>
           <button

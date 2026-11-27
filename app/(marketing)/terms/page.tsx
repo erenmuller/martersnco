@@ -61,7 +61,7 @@ export default function TermsPage() {
       <h2>7. Privacy</h2>
       <p>
         How we handle personal data is explained in our{" "}
-        <Link href="/privacy">Privacy Notice</Link> and{" "}
+        <Link href="/privacy">Privacy Policy</Link> and{" "}
         <Link href="/cookies">Cookie Notice</Link>.
       </p>
 

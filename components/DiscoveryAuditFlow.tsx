@@ -141,7 +141,7 @@ export default function DiscoveryAuditFlow({ open, onClose }: { open: boolean; o
                         {state.fieldErrors?.[key] && <p className={styles.error} id={`${id}-${key}-error`}>{state.fieldErrors[key]}</p>}
                       </div>
                     ))}
-                    <p className={styles.hint}>We use your details to reply to you. See our <Link href="/privacy">Privacy Notice</Link>.</p>
+                    <p className={styles.hint}>We use your details to reply to you. See our <Link href="/privacy">Privacy Policy</Link>.</p>
                   </div>
                 )}
                 {error && <p className={styles.error} id={`${id}-error`} role="alert">{error}</p>}

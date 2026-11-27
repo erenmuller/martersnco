@@ -59,7 +59,7 @@ export default function CookiesPage() {
 
       <h2>More information</h2>
       <p>
-        See our <Link href="/privacy">Privacy Notice</Link>, or write to{" "}
+        See our <Link href="/privacy">Privacy Policy</Link>, or write to{" "}
         <a href={`mailto:${site.email}`}>{site.email}</a>.
       </p>
     </LegalPage>

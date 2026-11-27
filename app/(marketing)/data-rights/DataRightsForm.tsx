@@ -19,7 +19,7 @@ export default function DataRightsForm() {
   if (state.status === "ok") {
     return (
       <div className={s.notice} role="status">
-        Thank you. We have your request and will reply within two weeks, free
+        Thank you. We have your request and will reply within one month, free
         of charge.
       </div>
     );
@@ -88,7 +88,7 @@ export default function DataRightsForm() {
         </button>
         <p className="conversation-hint" style={{ marginTop: "0.75rem" }}>
           We use your details to reply to you. See our{" "}
-          <Link href="/privacy" className="text-link">Privacy Notice</Link>.
+          <Link href="/privacy" className="text-link">Privacy Policy</Link>.
         </p>
       </div>
     </form>

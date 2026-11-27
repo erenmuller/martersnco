@@ -37,6 +37,9 @@ export const site = {
     locality: "Dubai",
     country: "AE",
     countryName: "United Arab Emirates",
+    /** As on the DIFC commercial licence. Used by the legal pages. */
+    registeredOffice:
+      "Office IH-00-01-03-OF-05, Level 3, Innovation One, Dubai International Financial Centre, Dubai, United Arab Emirates",
   },
   difc: {
     /** Set to the number printed on the firm's DIFC commercial licence. */
@@ -48,7 +51,7 @@ export const site = {
 
 /** Legal and trust pages, linked from the footer and from each other. */
 export const legalLinks = [
-  { href: "/privacy", label: "Privacy Notice" },
+  { href: "/privacy", label: "Privacy Policy" },
   { href: "/cookies", label: "Cookie Notice" },
   { href: "/terms", label: "Terms of Use" },
   { href: "/trust", label: "Trust & Security" },

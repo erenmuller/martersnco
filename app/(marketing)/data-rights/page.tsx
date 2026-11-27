@@ -20,7 +20,7 @@ export default function DataRightsPage() {
     >
       <p>
         Use this form to exercise any right described in our{" "}
-        <Link href="/privacy">Privacy Notice</Link>. We reply within two weeks.
+        <Link href="/privacy">Privacy Policy</Link>. We reply within one month.
       </p>
       <p>
         If your data is held in a system we run for a client, that client is
